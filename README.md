@@ -1,11 +1,9 @@
 # gym4all-exercise-media
 
-Sharper **still** images for Gym4all hosted (Hobby-safe: app stays small; media loads from jsDelivr).
+Sharper **still** images for Gym4all hosted (Hobby-safe).
 
-```bash
-node build-stills.mjs
+360×360 WebP, Lanczos from the original Gym Visual 180×180 drawings — same look, denser for retina thumbs.
+
+```text
+https://cdn.jsdelivr.net/gh/galaimarketing/gym4all-exercise-media@main/still/
 ```
-
-Then point the hosted build at:
-
-`https://cdn.jsdelivr.net/gh/galaimarketing/gym4all-exercise-media@main/still/`
