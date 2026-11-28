@@ -1,0 +1,9 @@
+{
+  "model": "esrgan_hfa2k_x4",
+  "outPx": 720,
+  "total": 6554,
+  "processed": 6549,
+  "failed": 0,
+  "failures": [],
+  "seconds": 5695.351
+}

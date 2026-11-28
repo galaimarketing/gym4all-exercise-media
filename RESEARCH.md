@@ -2,27 +2,25 @@
 
 ## Why they look blurry
 
-Catalogue stills are **~180×180** WebP with compression sitting on hard ink edges.
-List thumbs (~52 CSS px) and detail cards stretch those pixels on retina, so edges look soft.
+Catalogue stills are **~180×180** WebP with compression on hard ink edges.
+List thumbs and detail cards stretch those pixels on retina, so edges look soft.
 
-No free algorithm invents true anatomical detail that was never in the file.
+## Options evaluated
 
-## Code options we evaluated
-
-| Approach | Tooling | Result on these assets |
-|---|---|---|
-| Generative AI upscale (Real-ESRGAN / waifu2x) | ncnn-vulkan | Sharper but **rewrites** muscle grain / rack lines — rejected |
-| Photo swap (free-exercise-db) | name match | Real photos look muddy at thumb size — rejected |
-| **Vectorize** then rasterize | **vtracer** CLI / potrace | Infinitely crisp edges, but **posterizes** shading — different look |
-| Unsharp after Lanczos | ImageMagick / sharp | Research on line art: **worsens** uneven stroke weight |
-| **Bilateral denoise → Lanczos enlarge** | OpenCV | Keeps the same drawing; reduces block noise; denser for retina |
+| Approach | Result |
+|---|---|
+| Real-ESRGAN Anime 6B (LocalSR Quick) | Cleanest lines; more “AI polish” / style rewrite — previously rejected |
+| **ESRGAN HFA2k (LocalSR Best)** | Sharp line art, flat fills kept — **shipped** |
+| Dual-pass HFA2k → Real-ESRGAN ×2 → 1440 | Crisp on huge screens; ~660 MB pack / multi-hour — deferred |
+| Bilateral + Lanczos 512 | Faithful but soft vs HFA2k |
+| Vectorize (vtracer) | Crisp but posterizes shading |
+| AscendAPI / ExerciseDB paid HD | Separate licensed media |
 
 ## What we ship
 
-`bilateralFilter` (mild) → `INTER_LANCZOS4` to **512²** → WebP q=90.
+LocalSR CLI (`localsr process`) with **`esrgan_hfa2k_x4`** → **720²** WebP q≈88.
 
-No generative AI, no photo swaps, no unsharp.
+Tooling: https://github.com/HerRei/local-upscale  
+Model: [4xHFA2k](https://github.com/Phhofm/models/releases/tag/4xHFA2k) (CC BY 4.0)
 
-## True HD path
-
-License higher-res Gym Visual (or store animation packs). That is the only way to get native sharp detail without changing the art.
+Batch: `node batch-localsr-hfa2k.mjs`

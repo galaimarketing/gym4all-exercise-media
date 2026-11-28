@@ -1,13 +1,13 @@
 # Gym4all exercise stills
 
-Faithful **512×512** WebP of openGym / Gym Visual catalogue stills for https://gym4all.vercel.app.
+**720×720** WebP of openGym / Gym Visual catalogue stills for https://gym4all.vercel.app.
 
-Processing (OpenCV, no generative AI):
-1. Mild bilateral filter (clean compression blocks, keep edges)
-2. Lanczos resize 180 → 512
-3. WebP q=90
+Pipeline (LocalSR / [HerRei/local-upscale](https://github.com/HerRei/local-upscale)):
 
-© Aliaksandr Makatserchyk, Gym visual, gymvisual.com — licensed for use in openGym;
-obtain your own licence at gymvisual.com before reuse elsewhere.
+1. Source: openGym catalogue stills at 180×180
+2. Upscale with **ESRGAN 4× HFA2k** (LocalSR Illustration Best, CC BY 4.0, Philip Hofmann)
+3. WebP q≈88
 
-See `RESEARCH.md` for alternatives (vectorization, AI) and why they were not used.
+No generative rewrite beyond HFA2k’s line-art reconstruction. Clips remain upstream 180 MP4s.
+
+See `RESEARCH.md` and `batch-localsr-hfa2k.mjs`.
