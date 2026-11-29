@@ -10,4 +10,6 @@ Pipeline (LocalSR / [HerRei/local-upscale](https://github.com/HerRei/local-upsca
 
 No generative rewrite beyond HFA2k’s line-art reconstruction. Clips remain upstream 180 MP4s.
 
+**CDN:** the full pack in this repo exceeds jsDelivr’s ~50 MB GitHub limit. Hosted Gym4all loads stills from shard repos `galaimarketing/gym4all-stills-s0` (0000–2499), `s1` (2500–4999), and `s2` (5000+). See `README.md`.
+
 See `RESEARCH.md` and `batch-localsr-hfa2k.mjs`.
